@@ -390,7 +390,8 @@
           <a href="https://overturemaps.org">Overture Maps</a> and
           <a href="https://human-settlement.emergency.copernicus.eu">GHSL</a> ·
           rail lines, walking paths and roads from OpenStreetMap ·
-          planned lines from <a href="https://www.metrodoporto.pt/pages/630?news_id=488">Metro do Porto</a> and
+          planned lines from <a href="https://www.metrodoporto.pt/pages/630?news_id=488">Metro do Porto</a>, the
+          <a href="https://participa.pt/pt/consulta/linha-ferroviaria-de-alta-velocidade-porto-valenca-vigo-pf224-lote-1a-porto-campanha-braga">Porto–Braga high-speed rail study</a> and
           <a href="https://mobilidade.cm-porto.pt/destaque/pmus-discussao-publica">Porto's PMUS</a> ·
           metro timetable from <a href="https://www.metrodoporto.pt/pages/337">Metro do Porto</a>`,
         // Cell panel
@@ -440,7 +441,7 @@
           smaller. Homes within ${reach} m of a reached road count.`,
         planned: (line, opening) => {
           const word = line.name.match(/^Linha (\S+)$/)?.[1];
-          return `${word ? `${word} line, ` : ""}${line.ends} · <i>under construction${opening ? `, opening ${opening}` : ""}</i>`;
+          return `${word ? `${word} line, ` : ""}${line.ends} · <i>under construction${opening ? `, opening ${opening}` : line.works_end ? `, works due to end in ${line.works_end}` : ""}</i>`;
         },
         underConstruction: "under construction",
         nets: { Metro: "Metro", Trains: "Trains", "Projected metro": "Metro do Porto 3.0", PMUS: "Porto's PMUS" },
@@ -448,10 +449,10 @@
         futureProject: "Planned station: not under construction.",
         projectLine: (line) => `${line.name.includes("–") ? line.name : `${line.name}, ${line.ends}`} · <i>${I18N.en.lineStatus[line.status] ?? line.status}</i>`,
         lineStatus: {
-          eia: "Estudo Prévio under environmental assessment (public consultation Aug–Sep 2026)",
-          eia_trofa: "Estudo Prévio under environmental assessment (consultation Aug–Oct 2026); light rail to Muro, then a metroBus to Trofa (not shown)",
-          studies: "preliminary studies",
-          studies_mode: "preliminary studies; metro or metroBus still to be decided (the metro option is shown)",
+          eia_approved: "favourable environmental decision (December 2026); works planned for 2027–2031",
+          eia_trofa: "Estudo Prévio under environmental assessment (consultation Aug–Oct 2026, decision pending); light rail to Muro, then a metroBus to Trofa (not shown); the 2027 State Budget asks for rail all the way",
+          studies: "preliminary studies; route and stations as mapped in the high-speed rail study (2026)",
+          studies_mode: "preliminary studies; metro or metroBus still to be decided (the metro option is shown, as mapped in the high-speed rail study, 2026; the 2027 State Budget asks for rail)",
           pmus_build: "PMUS: to be built within the plan (5–10 years)",
           pmus_design: "PMUS: designs to be drawn up within the plan",
           pmus_study: "PMUS: link to be studied",
@@ -581,7 +582,8 @@
           da <a href="https://overturemaps.org">Overture Maps</a> e do
           <a href="https://human-settlement.emergency.copernicus.eu">GHSL</a> ·
           linhas de metro e comboio, caminhos e estradas do OpenStreetMap ·
-          linhas previstas da <a href="https://www.metrodoporto.pt/pages/630?news_id=488">Metro do Porto</a> e do
+          linhas previstas da <a href="https://www.metrodoporto.pt/pages/630?news_id=488">Metro do Porto</a>, do
+          <a href="https://participa.pt/pt/consulta/linha-ferroviaria-de-alta-velocidade-porto-valenca-vigo-pf224-lote-1a-porto-campanha-braga">estudo da alta velocidade Porto–Braga</a> e do
           <a href="https://mobilidade.cm-porto.pt/destaque/pmus-discussao-publica">PMUS do Porto</a> ·
           horários do <a href="https://www.metrodoporto.pt/pages/337">Metro do Porto</a>`,
         perKm2: "residentes / km²",
@@ -628,17 +630,17 @@
           semáforo e ${junction} s nos restantes cruzamentos. Não se conta com o trânsito nem com o tempo para estacionar,
           por isso, à hora de ponta, a área real é menor. Contam-se as casas a menos de ${reach} m de uma via alcançada.`,
         planned: (line, opening) =>
-          `${/^Linha \S+$/.test(line.name) ? `${line.name}, ` : ""}${line.ends} · <i>em construção${opening ? `, abertura prevista para ${opening}` : ""}</i>`,
+          `${/^Linha \S+$/.test(line.name) ? `${line.name}, ` : ""}${line.ends} · <i>em construção${opening ? `, abertura prevista para ${opening}` : line.works_end ? `, fim das obras previsto para ${line.works_end}` : ""}</i>`,
         underConstruction: "em construção",
         nets: { Metro: "Metro", Trains: "Comboios", "Projected metro": "Metro do Porto 3.0", PMUS: "PMUS do Porto" },
         plannedWord: "previstas",
         futureProject: "Estação prevista: ainda sem obra.",
         projectLine: (line) => `${line.name.includes("–") ? line.name : `${line.name}, ${line.ends}`} · <i>${I18N.pt.lineStatus[line.status] ?? line.status}</i>`,
         lineStatus: {
-          eia: "Estudo Prévio em avaliação de impacte ambiental (consulta pública de agosto a setembro de 2026)",
-          eia_trofa: "Estudo Prévio em avaliação de impacte ambiental (consulta de agosto a outubro de 2026); metro ligeiro até ao Muro e daí metroBus até à Trofa (não representado)",
-          studies: "estudos preliminares",
-          studies_mode: "estudos preliminares; metro ou metroBus ainda por decidir (mostra-se a opção metro)",
+          eia_approved: "declaração de impacte ambiental favorável (dezembro de 2026); obra prevista para 2027–2031",
+          eia_trofa: "Estudo Prévio em avaliação de impacte ambiental (consulta de agosto a outubro de 2026, decisão por conhecer); metro ligeiro até ao Muro e daí metroBus até à Trofa (não representado); o Orçamento do Estado para 2027 pede carris em toda a extensão",
+          studies: "estudos preliminares; traçado e estações tal como constam do estudo da alta velocidade (2026)",
+          studies_mode: "estudos preliminares; metro ou metroBus ainda por decidir (mostra-se a opção metro, tal como consta do estudo da alta velocidade, de 2026; o Orçamento do Estado para 2027 pede que seja em carris)",
           pmus_build: "PMUS: a construir no horizonte do plano (5 a 10 anos)",
           pmus_design: "PMUS: projetos a elaborar no horizonte do plano",
           pmus_study: "PMUS: ligação a estudar",

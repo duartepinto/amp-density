@@ -192,7 +192,9 @@ Rotunda stations are not in OSM yet; they are placed on the track nearest their 
 marked as approximate. A future station sharing a name with an open one becomes part of it (São
 Bento, Casa da Música, Santo Ovídio). Line letters G and H follow Metro do Porto; the pink and ruby
 colours are ours, chosen to stay distinct from lines A–F also for colour-blind readers, until
-official ones exist. The opening year comes from OSM's `opening_date` where tagged (Rosa: 2027).
+official ones exist. The opening year comes from OSM's `opening_date` where tagged (Rosa: 2027);
+for Rubi, not tagged, the page shows when the works are due to end (2028: July, according to Metro do
+Porto in December 2026), from `works_end` in `regions.py`.
 
 ### Walking areas
 
@@ -225,19 +227,24 @@ Senhora da Hora II, Os Verdes II, Parque Maia II, Matosinhos Sul II) are listed 
 
 - **Metro do Porto 3.0** ([Metro do Porto, 2023](https://www.metrodoporto.pt/pages/630?news_id=488)).
   **Gondomar II** (Linha LJ Dragão – Souto) is drawn from the Estudo Prévio in public consultation
-  (Aug–Sep 2026): its general plan is a vector PDF in PT-TM06 at 1:10,000, so its station markers
+  (Aug–Sep 2026; the environmental decision, announced in December 2026, was favourable): its general plan is a vector PDF in PT-TM06 at 1:10,000, so its station markers
   give the stations and the centre line of its works corridor gives the track
   (`pipeline/tracks/gondomar_lj.geojson`, 6.93 km; officially 6.9 km). Distances along it agree
   with the stations' chainages in the EIA's report (within 5 m to Parque Oriental, about 45 m after
   Lagoa). It is alternative 1 (in tunnel between Parque Oriental and Lagoa). OSM's proposed
   Gondomar track follows the same alignment (median 5 m away).
-  The other lines' track: OSM's `railway=proposed` ways (Maia II's way also carries the metroBus spur to
-  the airport, cut off at Os Verdes II: the metro option ends there, 13.0 km as officially).
-  Stations are placed on that track: **ISMAI – Muro** at the middle of their platforms by the
-  chainages in its EIA (consultation Aug–Oct 2026; light rail to Muro, then a BRT to Trofa, not
-  drawn), whose Estudo Prévio plan matches OSM's track within a few metres; **São Mamede** and **Maia II** (preliminary studies;
-  Maia II's metro or metroBus not decided, the metro option is drawn) at their named places where
-  these are precise, the rest spaced between them in the proportions of Metro do Porto's maps.
+  **ISMAI – Muro** follows OSM's `railway=proposed` way, with its stations at the middle of their
+  platforms by the chainages in its EIA (consultation Aug–Oct 2026; light rail to Muro, then a BRT to
+  Trofa, not drawn), whose Estudo Prévio plan matches OSM's track within a few metres.
+  **São Mamede** and **Maia II** (preliminary studies; Maia II's metro or metroBus not decided, the
+  metro option is drawn) have no published study of their own, but the
+  [EIA of the Porto – Braga high-speed line](https://participa.pt/pt/consulta/linha-ferroviaria-de-alta-velocidade-porto-valenca-vigo-pf224-lote-1a-porto-campanha-braga)
+  (AIA3973, consultation 18 Dec 2026 – 1 Feb 2027) maps them among its constraints, from the drawings Metro
+  do Porto and Maia council sent to its authors: track and stations come from the `MetroPorto` layers of
+  its Google Earth file (`pipeline/tracks/sao_mamede.geojson`, `maia_ii.geojson`). The layers have no
+  station names; Metro do Porto's list of names, in order, matches their number. Maia II's
+  alternatives through the centre of Maia are left out. The same file has Metro do Porto's 2024
+  design for the Rosa extension, not used because the PMUS is newer and differs by up to 300 m.
 - **PMUS** ([Porto, consultation Sep–Nov 2026](https://mobilidade.cm-porto.pt/destaque/pmus-discussao-publica),
   action TP.08). Its stations are read off the plan's map (Fig. 57, drawn in ETRS89/PT-TM06),
   georeferenced on the 28 open stations it shows (median error 13 m); track is a smooth curve through
@@ -306,8 +313,8 @@ departing are counted per line and direction:
   Senhora da Hora – Fânzeres (24 stations, as in the timetable).
 - GTFS stops are matched to stations by location (within 300 m of a stop position), because a few
   names are spelled differently.
-- The panel shows the feed's validity dates. The current feed covers 7 Sep – 25 Oct 2026; refresh it
-  when Metro do Porto publishes a new one.
+- The panel shows the feed's validity dates. The current feed covers 7 Sep – 31 Dec 2026 (the
+  same departures as the one to 25 Oct); refresh it when Metro do Porto publishes a new one.
 
 ## How the line figures are made
 
@@ -396,7 +403,7 @@ curl -L -o data/raw/osm/portugal-latest.osm.pbf https://download.geofabrik.de/eu
 #   GHS_POP_E2020_GLOBE_R2023A_54009_100_V1_0_R5_C18.zip
 # from https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/
 # Metro do Porto timetables ("GTFS Horários" on https://www.metrodoporto.pt/pages/337):
-curl -L -o data/raw/gtfs/amp_metro.zip https://www.metrodoporto.pt/metrodoporto/uploads/document/file/794/google_transit_04_09_2026.zip
+curl -L -o data/raw/gtfs/amp_metro.zip https://www.metrodoporto.pt/metrodoporto/uploads/document/file/794/google_transit.zip
 
 uv run python pipeline/fetch_census.py amp      # census subsections   -> data/raw/amp/bgri2021.gpkg
 uv run python pipeline/extract_osm.py amp       # OSM buildings, areas -> data/raw/amp/osm_*.gpkg
@@ -406,7 +413,7 @@ uv run python pipeline/build_transit.py amp     # rail layer           -> data/a
 uv run python pipeline/build_lines.py amp       # line figures         -> data/amp_lines.js (needs data/amp_transit.js)
 ```
 
-`build_grid.py` takes about half a minute and `build_transit.py` about five minutes (mostly the driving areas), `build_lines.py` about half a minute; each prints the
+`build_grid.py` takes about half a minute and `build_transit.py` two to five minutes (mostly the driving areas), `build_lines.py` about half a minute; each prints the
 census totals or coverage it produced, to check against.
 
 Not used yet: `pipeline/fetch_lidar.py` downloads DGT LiDAR surface and terrain models (2 m) for

@@ -45,7 +45,8 @@ REGIONS = {
                     # to stay distinct from lines A-F, also for colour-blind readers.
                     "lines": {
                         "Linha Rosa": {"ref": "G", "colour": "#F48FB8", "ends": "São Bento – Casa da Música"},
-                        "Linha Rubi": {"ref": "H", "colour": "#9E1A4F", "ends": "Casa da Música – Santo Ovídio"},
+                        # works_end: Metro do Porto (Dec 2026); shown where OSM has no opening date.
+                        "Linha Rubi": {"ref": "H", "colour": "#9E1A4F", "ends": "Casa da Música – Santo Ovídio", "works_end": "2028"},
                     },
                     # Stations OSM does not map yet, placed on their line's track nearest these
                     # points (lon, lat) from press descriptions of where they will be.

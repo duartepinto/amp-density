@@ -4,15 +4,14 @@ Each set is drawn as its own network (`projects` in regions.py), with its own to
 A line lists its stations in order: (name, (lon, lat)), or (name, None) for an open or
 building station it starts from or passes (its position then comes from OSM). Its track
 is the GeoJSON line in pipeline/ named `path`, or the OSM `railway=proposed` way(s) named
-`track`, cut at its first and last stations (Maia II's way also carries the metroBus spur
-to the airport, which is left out), or, without either, a smooth curve through the
-stations. `km` is the official length.
+`track`, cut at its first and last stations, or, without either, a smooth curve through
+the stations. `km` is the official length.
 `status` says how far along it is (the page explains each).
 
 Metro do Porto 3.0 (Metro do Porto, October 2023: https://www.metrodoporto.pt/pages/630?news_id=488).
 Stations are placed as follows:
 - Gondomar II (Linha LJ Dragão - Souto): from the Estudo Prévio in public consultation
-  (participa.pt, Aug-Sep 2026). OSM's proposed `Linha de Gondomar` follows the same
+  (participa.pt, Aug-Sep 2026; favourable environmental decision announced Dec 2026). OSM's proposed `Linha de Gondomar` follows the same
   alignment (median 5 m from the track here, at most 62 m), but track and stations are taken
   from the study itself, from its general plan (P-PR-LJ-2800-PG-DS-AYG-M02101-01), a vector PDF drawn in
   PT-TM06, north up, at 1:10,000 (its five sports pitches match OSM within 11 m). Stations
@@ -32,15 +31,28 @@ Stations are placed as follows:
   stations are set on it at the middle of their platforms by the Relatório Síntese's PKs:
   Ribela 10+466 - 10+536, just past the level crossing with Rua de Ferronho, and Muro
   12+906 - 12+976, the old CP station.
-- São Mamede (IPO - Estádio do Mar, 6.55 km): stations on the 2023 map; IPO II, Elaine
-  Sanceau, Xanana Gusmão and Senhora da Hora II at their places (within 15 m of the track),
-  ISCAP by the institute, Pedra Verde by Rua 5 de Outubro (where the 2009 EIA put it);
-  S. Mamede and S. Gens spaced between them as on the official map.
-- Maia II, metro option (Roberto Frias - Os Verdes II, 13.01 km, 16 stations; a metroBus
-  option is also studied): the OSM track measures 12.97 km to Verdes II. Roberto Frias, HSJ II,
-  Pedrouços, Milheirós, Parque Maia II, Espido, Ponte de Moreira and Os Verdes II at their
-  places (within 90 m); the others, known only by neighbourhood, spaced between them as on the
-  official map.
+- São Mamede and Maia II have no published study of their own yet, but the EIA of the Porto
+  (Campanhã) - Braga high-speed line (Infraestruturas de Portugal; participa.pt, 18 Dec
+  2026 - 1 Feb 2027; SIAIA AIA3973) maps them among its constraints, from the drawings that
+  Metro do Porto (network map, April 2024) and Maia council sent to its authors. Track and stations
+  are taken from its Google Earth file (Condicionantes-Lt1A.kmz, folder MetroPorto), which
+  draws them without names. The names are those of Metro do Porto's 2023 list, in order: the
+  counts match, and those named after a street or place lie by it.
+  - São Mamede (IPO II - Estádio do Mar, officially 6.55 km): layer RedeMetroPorto,
+    `LINHA_SMAMEDE_ESTAC_V2` (tracks/sao_mamede.geojson, 6.72 km). It starts 0.7 km before IPO II,
+    by line D towards Pólo Universitário; only the part between stations is drawn. IPO II is
+    nearer Hospital São João here than on the 2023 map. OSM's track is the same (median 7 m)
+    but for that start.
+  - Maia II, metro option (Roberto Frias - Os Verdes II, 13.01 km, 16 stations): layers
+    LinhaMaia_II_PE and LinhaMaia_II_Estacao_PE (tracks/maia_ii.geojson, 13.00 km). Its stations
+    lie on the line. The layer also has alternatives between Gueifães and Chantre (two, with
+    other sites for Maninhos and Catassol) and at Parque Maia, left out. OSM's track is close
+    (median 17 m) but up to 230 m away by Ponte de Moreira. A metroBus option (14.3 km, 18
+    stops) is also studied; in May 2026 Maia council preferred light rail.
+  The same folder has Metro do Porto's 2024 design for the Rosa line on to Roberto Frias and
+  Campanhã (`LINHA_CIRCULAR_V4`), not used: the PMUS below is newer, adds a station (Conde
+  Ferreira) and puts others up to 300 m away. Its Gondomar and Trofa lines are older than the
+  studies used here.
 
 PMUS do Porto (Plano de Mobilidade Urbana Sustentável, Câmara Municipal do Porto / OPT,
 public consultation Sep-Nov 2026: https://mobilidade.cm-porto.pt/destaque/pmus-discussao-publica),
@@ -62,7 +74,7 @@ there is a metroBus).
 PROJECTS = {
     "metro_3_0": [
         {"ref": "GO", "name": "Linha de Gondomar II", "colour": "#B8962E", "path": "tracks/gondomar_lj.geojson", "km": 6.9,
-         "status": "eia", "stations": [
+         "status": "eia_approved", "stations": [
              ("Estádio do Dragão", None),
              ("São Roque", (-8.5744, 41.16151)),
              ("Cerco", (-8.57199, 41.15851)),
@@ -80,36 +92,36 @@ PROJECTS = {
              ("Ribela", (-8.61095, 41.27636)),
              ("Muro", (-8.60058, 41.29615)),
          ]},
-        {"ref": "SM", "name": "Linha de São Mamede", "colour": "#A0522D", "track": "Linha de São Mamede", "km": 6.55,
+        {"ref": "SM", "name": "Linha de São Mamede", "colour": "#A0522D", "path": "tracks/sao_mamede.geojson", "km": 6.55,
          "status": "studies", "stations": [
-             ("IPO II", (-8.60452, 41.1813)),
-             ("ISCAP", (-8.60163, 41.18861)),
-             ("S. Mamede", (-8.6126, 41.19008)),
-             ("Pedra Verde", (-8.62157, 41.19077)),
-             ("Elaine Sanceau", (-8.62951, 41.19102)),
-             ("Xanana Gusmão", (-8.63799, 41.19011)),
-             ("S. Gens", (-8.64546, 41.18896)),
-             ("Senhora da Hora II", (-8.65368, 41.18771)),
+             ("IPO II", (-8.60376, 41.18338)),
+             ("ISCAP", (-8.60123, 41.18846)),
+             ("S. Mamede", (-8.61139, 41.18985)),
+             ("Pedra Verde", (-8.62003, 41.19057)),
+             ("Elaine Sanceau", (-8.63079, 41.19062)),
+             ("Xanana Gusmão", (-8.63797, 41.19011)),
+             ("S. Gens", (-8.64571, 41.18889)),
+             ("Senhora da Hora II", (-8.65426, 41.18766)),
              ("Estádio do Mar", None),
          ]},
-        {"ref": "M2", "name": "Linha da Maia II", "colour": "#13959E", "track": "Linha da Maia II", "km": 13.01,
+        {"ref": "M2", "name": "Linha da Maia II", "colour": "#13959E", "path": "tracks/maia_ii.geojson", "km": 13.01,
          "status": "studies_mode", "stations": [
-             ("Roberto Frias", (-8.60014, 41.17591)),
-             ("HSJ II", (-8.59778, 41.1808)),
-             ("Pedrouços", (-8.58826, 41.18797)),
-             ("Giesta", (-8.58602, 41.19127)),
-             ("São Gemil", (-8.58248, 41.19727)),
-             ("Caverneira", (-8.58223, 41.2022)),
-             ("Águas Santas", (-8.58242, 41.20948)),
-             ("Milheirós", (-8.59416, 41.21414)),
-             ("Gueifães", (-8.60238, 41.21946)),
-             ("Maninhos", (-8.60818, 41.22403)),
-             ("Catassol", (-8.61263, 41.22591)),
-             ("Chantre", (-8.6205, 41.22564)),
-             ("Parque Maia II", (-8.62622, 41.22917)),
-             ("Espido", (-8.63853, 41.23466)),
-             ("Ponte de Moreira", (-8.64676, 41.23657)),
-             ("Os Verdes II", (-8.65747, 41.23933)),
+             ("Roberto Frias", (-8.59958, 41.17705)),
+             ("HSJ II", (-8.59758, 41.18146)),
+             ("Pedrouços", (-8.58961, 41.18433)),
+             ("Giesta", (-8.58776, 41.18815)),
+             ("São Gemil", (-8.5844, 41.19436)),
+             ("Caverneira", (-8.58255, 41.19977)),
+             ("Águas Santas", (-8.58088, 41.20804)),
+             ("Milheirós", (-8.59306, 41.21451)),
+             ("Gueifães", (-8.60171, 41.21968)),
+             ("Maninhos", (-8.60842, 41.2234)),
+             ("Catassol", (-8.61214, 41.22594)),
+             ("Chantre", (-8.61949, 41.22622)),
+             ("Parque Maia II", (-8.62615, 41.22897)),
+             ("Espido", (-8.63819, 41.23466)),
+             ("Ponte de Moreira", (-8.64419, 41.23868)),
+             ("Os Verdes II", (-8.65817, 41.23924)),
          ]},
     ],
     "pmus": [

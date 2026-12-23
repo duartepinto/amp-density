@@ -455,7 +455,8 @@ def planned_lines(building: list, cfg: dict, net: dict) -> tuple[list[dict], dic
                 opening[line_of[w]][date] += 1
     lines = [{"ref": known[name]["ref"], "label": known[name]["ref"], "name": name, "ends": known[name]["ends"],
               "colour": known[name]["colour"], "net": net["key"], "planned": True,
-              "opening": opening[name].most_common(1)[0][0] if opening[name] else None}
+              "opening": opening[name].most_common(1)[0][0] if opening[name] else None,
+              **({"works_end": known[name]["works_end"]} if "works_end" in known[name] else {})}
              for name in known if name in track]
     return lines, track
 
